@@ -18,7 +18,7 @@
         },
         "build": {
             "commands": [
-                "php -r \"if (version_compare(PHP_VERSION, '8.5.14', '<')) { fwrite(STDERR, 'PHP 8.5.14 or newer is required for security fixes.'.PHP_EOL); exit(1); }\"",
+                "php -r \"if (PHP_VERSION_ID < 80514) { fwrite(STDERR, \\\"PHP 8.5.14 or newer is required for security fixes.\\\"); exit(1); }\"",
                 "..."
             ]
         }
