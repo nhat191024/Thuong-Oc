@@ -1,0 +1,33 @@
+{
+    "$schema": "https://schema.railpack.com",
+    "provider": "php",
+    "packages": {
+        "node": "22"
+    },
+    "steps": {
+        "extensions": {
+            "commands": [
+                "...",
+                "install-php-extensions zip pdo_mysql gd bcmath intl pcntl exif opcache imagick redis"
+            ]
+        },
+        "install:composer": {
+            "variables": {
+                "COMPOSER_NO_DEV": "1"
+            }
+        },
+        "build": {
+            "commands": [
+                "php -r \"if (version_compare(PHP_VERSION, '8.5.14', '<')) { fwrite(STDERR, 'PHP 8.5.14 or newer is required for security fixes.'.PHP_EOL); exit(1); }\"",
+                "..."
+            ]
+        }
+    },
+    "deploy": {
+        "aptPackages": [
+            "...",
+            "supervisor",
+            "openssh-client"
+        ]
+    }
+}

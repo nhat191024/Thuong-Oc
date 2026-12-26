@@ -1,4 +1,4 @@
-FROM php:8.4-apache
+FROM php:8.5-apache
 
 # Set working directory
 WORKDIR /var/www/html
@@ -21,7 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     unzip \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install zip pdo_mysql gd bcmath intl pcntl exif opcache \
+    && docker-php-ext-install zip pdo_mysql gd bcmath intl pcntl exif \
     && pecl install imagick \
     && docker-php-ext-enable imagick \
     && apt-get clean \

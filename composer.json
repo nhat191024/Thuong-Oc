@@ -6,7 +6,7 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.5",
         "beyondcode/laravel-vouchers": "^2.3",
         "bezhansalleh/filament-shield": "^4.0",
         "filament/filament": "^4.1",
