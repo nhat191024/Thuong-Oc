@@ -33,3 +33,9 @@ it('starts the web server, queue workers and scheduler', function () {
         ->toContain('schedule:work')
         ->toContain('exec supervisord');
 });
+
+it('pins a pnpm release that understands the workspace file', function () {
+    $package = json_decode(railpackFile('package.json'), true, 512, JSON_THROW_ON_ERROR);
+
+    expect($package['packageManager'])->toStartWith('pnpm@11.');
+});
