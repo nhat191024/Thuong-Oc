@@ -2,7 +2,7 @@
     <div class="flex h-dvh w-dvw flex-col bg-base-100">
         <Nav :table-name="table.name" :table-number="table.table_number" :table-id="table.id" :sauce-recipes="sauceRecipes"></Nav>
 
-        <!-- Cellular Warning Banner -->
+        <!-- TEMP: Cellular warning banner disabled.
         <div
             v-if="showCellularWarning"
             class="z-30 flex items-start gap-3 border-b border-warning/30 bg-warning/10 px-4 py-3 text-sm text-base-content"
@@ -29,6 +29,7 @@
                 </svg>
             </button>
         </div>
+        -->
 
         <!-- Category Tab -->
         <div class="sticky top-0 z-20 flex-none bg-base-100/95 shadow-sm backdrop-blur-sm">
@@ -241,20 +242,22 @@ const lastScrollTop = ref(0);
 // TEMP: Cart disabled for direct-to-kitchen ordering.
 // const billTemp = ref<orderDish[]>([]);
 const selectedFood = ref<Food>(props.menus[0]?.foods[0]);
-const showCellularWarning = ref(false);
+// TEMP: Cellular warning banner disabled.
+// const showCellularWarning = ref(false);
 const submittingDishIds = ref<Set<number>>(new Set());
 const dishDetailRef = ref<{ completeSubmission: () => void } | null>(null);
 const isSelectedDishSubmitting = computed(() => selectedFood.value?.dishes.some((dish) => isDishSubmitting(dish.id)) ?? false);
 
 onMounted(() => {
-    const connection = (navigator as any).connection ?? (navigator as any).mozConnection ?? (navigator as any).webkitConnection;
-    if (connection) {
-        const isCellularType = connection.type === 'cellular';
-        const isCellularEffective = connection.effectiveType && ['slow-2g', '2g', '3g'].includes(connection.effectiveType);
-        if (isCellularType || isCellularEffective) {
-            showCellularWarning.value = true;
-        }
-    }
+    // TEMP: Cellular warning banner disabled.
+    // const connection = (navigator as any).connection ?? (navigator as any).mozConnection ?? (navigator as any).webkitConnection;
+    // if (connection) {
+    //     const isCellularType = connection.type === 'cellular';
+    //     const isCellularEffective = connection.effectiveType && ['slow-2g', '2g', '3g'].includes(connection.effectiveType);
+    //     if (isCellularType || isCellularEffective) {
+    //         showCellularWarning.value = true;
+    //     }
+    // }
 
     if (props.currentOrder) {
         historyStore.clearHistory();
