@@ -3,6 +3,7 @@
 use App\Enums\Role;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerMenuController;
+use App\Http\Controllers\CustomerSauceRecipeController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\KitchenController;
 use App\Http\Controllers\OrderController;
@@ -32,6 +33,7 @@ Route::get('/', function (Request $request) {
 })->name('home');
 
 Route::get('/menu/{tableId}', [CustomerMenuController::class, 'index'])->name('customer-menu.index');
+Route::get('/menu/{tableId}/cong-thuc-pha-mam', [CustomerSauceRecipeController::class, 'index'])->name('customer-menu.sauce-recipes');
 Route::post('/order', [OrderController::class, 'placeOrder'])->name('order.place');
 
 Route::get('/login', [AuthController::class, 'index'])->name('login');

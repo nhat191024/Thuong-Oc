@@ -13,7 +13,7 @@
         </button>
 
         <ul tabindex="0" class="dropdown-content menu z-50 mt-2 w-44 rounded-box border border-base-300 bg-base-100 p-2 text-base-content shadow-xl">
-            <li v-for="option in options" :key="option.value">
+            <li v-for="option in themeOptions" :key="option.value">
                 <button type="button" :class="{ 'menu-active': preference === option.value }" @click="setPreference(option.value)">
                     <component :is="option.icon" class="size-4" />
                     {{ option.label }}
@@ -25,9 +25,9 @@
 </template>
 
 <script setup lang="ts">
-import { useTheme, type ThemePreference } from '@/composables/useTheme';
+import { themeOptions, useTheme } from '@/composables/useTheme';
 import { CheckIcon, ComputerDesktopIcon, MoonIcon, SunIcon } from '@heroicons/vue/24/outline';
-import { computed, type Component } from 'vue';
+import { computed } from 'vue';
 
 withDefaults(
     defineProps<{
@@ -40,11 +40,5 @@ withDefaults(
 
 const { preference, setPreference } = useTheme();
 
-const options: Array<{ value: ThemePreference; label: string; icon: Component }> = [
-    { value: 'light', label: 'Sáng', icon: SunIcon },
-    { value: 'dark', label: 'Tối', icon: MoonIcon },
-    { value: 'system', label: 'Theo hệ thống', icon: ComputerDesktopIcon },
-];
-
-const currentLabel = computed(() => options.find((option) => option.value === preference.value)?.label ?? 'Theo hệ thống');
+const currentLabel = computed(() => themeOptions.find((option) => option.value === preference.value)?.label ?? 'Theo hệ thống');
 </script>

@@ -1,9 +1,12 @@
 <template>
     <div class="flex h-dvh w-dvw flex-col bg-base-100">
-        <Nav :table-name="table.name" :table-number="table.table_number"></Nav>
+        <Nav :table-name="table.name" :table-number="table.table_number" :table-id="table.id" :sauce-recipes="sauceRecipes"></Nav>
 
         <!-- Cellular Warning Banner -->
-        <div v-if="showCellularWarning" class="z-30 flex items-start gap-3 border-b border-warning/30 bg-warning/10 px-4 py-3 text-sm text-base-content">
+        <div
+            v-if="showCellularWarning"
+            class="z-30 flex items-start gap-3 border-b border-warning/30 bg-warning/10 px-4 py-3 text-sm text-base-content"
+        >
             <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-5 w-5 shrink-0 text-warning" viewBox="0 0 20 20" fill="currentColor">
                 <path
                     fill-rule="evenodd"
@@ -214,6 +217,7 @@ interface Props {
         branch_id: number;
     };
     categories: Category[];
+    sauceRecipes: { id: number; name: string }[];
     menus: Menu[];
     currentOrder: orderDish[];
     announcement: Announcement | null;

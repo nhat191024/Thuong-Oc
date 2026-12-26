@@ -45,12 +45,12 @@ class HandleInertiaRequests extends Middleware
             'name_vi' => config('app.name_vi'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
-                'user' => $request->user(),
+                'user' => $request->user()?->append('avatar_url'),
             ],
             'flash' => [
-                'success' => fn() => $request->session()->get('success'),
-                'error' => fn() => $request->session()->get('error'),
-                'payload' => fn() => $request->session()->get('payload'),
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
+                'payload' => fn () => $request->session()->get('payload'),
             ],
             'ziggy' => [
                 ...(new Ziggy)->toArray(),

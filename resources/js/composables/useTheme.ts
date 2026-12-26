@@ -1,7 +1,14 @@
-import { computed, readonly, ref } from 'vue';
+import { ComputerDesktopIcon, MoonIcon, SunIcon } from '@heroicons/vue/24/outline';
+import { computed, readonly, ref, type Component } from 'vue';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedTheme = Exclude<ThemePreference, 'system'>;
+
+export const themeOptions: Array<{ value: ThemePreference; label: string; icon: Component }> = [
+    { value: 'light', label: 'Sáng', icon: SunIcon },
+    { value: 'dark', label: 'Tối', icon: MoonIcon },
+    { value: 'system', label: 'Theo hệ thống', icon: ComputerDesktopIcon },
+];
 
 const STORAGE_KEY = 'thuongoc-theme';
 const DARK_THEME_COLOR = '#211b1a';

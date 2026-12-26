@@ -4,7 +4,9 @@ namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 use Spatie\Permission\Traits\HasRoles;
 
@@ -15,6 +17,12 @@ use Filament\Panel;
 use App\Enums\Role;
 
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Notifications\DatabaseNotification;
+use Illuminate\Notifications\DatabaseNotificationCollection;
+use Illuminate\Support\Carbon;
+use Laravel\Sanctum\PersonalAccessToken;
+use Spatie\Permission\Models\Permission;
 
 /**
  * @property int $id
@@ -27,22 +35,23 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string|null $avatar
  * @property int $points
  * @property string|null $remember_token
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Bill> $bills
+ * @property Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Collection<int, Bill> $bills
  * @property-read int|null $bills_count
- * @property-read \App\Models\Branch|null $branch
- * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
+ * @property-read Branch|null $branch
+ * @property-read DatabaseNotificationCollection<int, DatabaseNotification> $notifications
  * @property-read int|null $notifications_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
+ * @property-read Collection<int, Permission> $permissions
  * @property-read int|null $permissions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role> $roles
+ * @property-read Collection<int, \Spatie\Permission\Models\Role> $roles
  * @property-read int|null $roles_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
+ * @property-read Collection<int, PersonalAccessToken> $tokens
  * @property-read int|null $tokens_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Voucher> $vouchers
+ * @property-read Collection<int, Voucher> $vouchers
  * @property-read int|null $vouchers_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User onlyTrashed()
@@ -66,11 +75,12 @@ use Laravel\Sanctum\HasApiTokens;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutPermission($permissions)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutRole($roles, $guard = null)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class User extends Authenticatable implements FilamentUser, HasName
 {
-    use HasRoles, Notifiable, SoftDeletes, HasApiTokens;
+    use HasApiTokens, HasRoles, Notifiable, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -112,8 +122,6 @@ class User extends Authenticatable implements FilamentUser, HasName
 
     /**
      * Determine if the user can access the Filament admin panel.
-     * @param \Filament\Panel $panel
-     * @return bool
      */
     public function canAccessPanel(Panel $panel): bool
     {
@@ -122,20 +130,35 @@ class User extends Authenticatable implements FilamentUser, HasName
         ])) {
             return true;
         }
+
         return false;
     }
 
     /**
      * Get the name to be displayed for the user in Filament.
-     *
-     * @return string
      */
     public function getFilamentName(): string
     {
         return $this->username;
     }
 
-    //Model Events
+    /**
+     * A URL the browser can load: the avatar is either an external link or a file on the public disk.
+     */
+    protected function avatarUrl(): Attribute
+    {
+        return Attribute::get(function (): ?string {
+            if (blank($this->avatar)) {
+                return null;
+            }
+
+            return Str::startsWith($this->avatar, ['http://', 'https://'])
+                ? $this->avatar
+                : asset('storage/'.$this->avatar);
+        });
+    }
+
+    // Model Events
     protected static function booted(): void
     {
         parent::boot();
@@ -147,7 +170,7 @@ class User extends Authenticatable implements FilamentUser, HasName
         });
     }
 
-    //Eloquent Relationships
+    // Eloquent Relationships
     public function branch()
     {
         return $this->belongsTo(Branch::class);

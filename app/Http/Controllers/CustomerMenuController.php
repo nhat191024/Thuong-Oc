@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\SauceRecipe;
 use App\Models\Table;
 
 use App\Enums\BillDetailStatus;
@@ -104,6 +105,7 @@ class CustomerMenuController extends Controller
             'menus' => $menus,
             'table' => $table,
             'categories' => $categories,
+            'sauceRecipes' => SauceRecipe::orderBy('order')->orderBy('id')->get(['id', 'name']),
             'currentOrder' => $currentOrder,
             'announcement' => $this->resolveAnnouncement(),
         ]);

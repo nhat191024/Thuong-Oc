@@ -19,6 +19,7 @@ export interface User {
     name: string;
     email: string;
     avatar?: string;
+    avatar_url?: string | null;
     email_verified_at: string | null;
     points: number;
     created_at: string;
