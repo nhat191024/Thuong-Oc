@@ -26,35 +26,39 @@
             <div v-if="page.props.flash.success" class="alert alert-success"><CheckCircleIcon class="size-5" />{{ page.props.flash.success }}</div>
             <div v-if="page.props.flash.error" class="alert alert-error"><XCircleIcon class="size-5" />{{ page.props.flash.error }}</div>
             <div class="min-h-0 flex-1 overflow-auto rounded-lg bg-base-100 shadow-sm">
-                <table class="table-pin-rows table">
+                <table class="table-pin-rows table table-sm md:table-md">
                     <thead>
-                        <tr>
-                            <th>Danh mục</th>
+                        <tr class="whitespace-nowrap">
+                            <th class="hidden sm:table-cell">Danh mục</th>
                             <th>Món ăn</th>
-                            <th class="text-right">Giá</th>
+                            <th class="hidden text-right sm:table-cell">Giá</th>
                             <th>Trạng thái</th>
                             <th class="text-right">Thao tác</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="food in filtered" :key="food.id">
-                            <td class="opacity-70">{{ food.category_name }}</td>
-                            <td class="font-semibold">{{ food.name }}</td>
-                            <td class="text-right">{{ price(food.price) }}</td>
+                            <td class="hidden opacity-70 sm:table-cell">{{ food.category_name }}</td>
+                            <td class="font-semibold">
+                                {{ food.name }}
+                                <div class="text-xs font-normal opacity-60 sm:hidden">{{ food.category_name }} · {{ price(food.price) }}</div>
+                            </td>
+                            <td class="hidden text-right whitespace-nowrap sm:table-cell">{{ price(food.price) }}</td>
                             <td>
-                                <span class="badge text-white" :class="food.is_out_of_stock ? 'badge-error' : 'badge-success'">{{
+                                <span class="badge whitespace-nowrap text-white" :class="food.is_out_of_stock ? 'badge-error' : 'badge-success'">{{
                                     food.is_out_of_stock ? 'Hết món' : 'Còn món'
                                 }}</span>
                             </td>
                             <td class="text-right">
                                 <button
-                                    class="btn btn-sm"
+                                    class="btn whitespace-nowrap btn-sm"
                                     :class="food.is_out_of_stock ? 'btn-success' : 'btn-error'"
                                     :disabled="processing === food.id"
                                     @click="toggle(food)"
                                 >
-                                    <span v-if="processing === food.id" class="loading loading-xs loading-spinner"></span
-                                    >{{ food.is_out_of_stock ? 'Đánh dấu còn món' : 'Đánh dấu hết món' }}
+                                    <span v-if="processing === food.id" class="loading loading-xs loading-spinner"></span>
+                                    <span class="md:hidden">{{ food.is_out_of_stock ? 'Báo còn' : 'Báo hết' }}</span>
+                                    <span class="hidden md:inline">{{ food.is_out_of_stock ? 'Đánh dấu còn món' : 'Đánh dấu hết món' }}</span>
                                 </button>
                             </td>
                         </tr>

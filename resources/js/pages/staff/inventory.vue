@@ -34,13 +34,13 @@
             <div v-if="page.props.flash.error" class="alert alert-error"><XCircleIcon class="size-5" />{{ page.props.flash.error }}</div>
 
             <div class="min-h-0 flex-1 overflow-auto rounded-lg bg-base-100 shadow-sm">
-                <table class="table-pin-rows table">
+                <table class="table-pin-rows table table-sm md:table-md">
                     <thead>
                         <tr>
                             <th>Món ăn</th>
                             <th class="text-right">Tồn hiện tại</th>
-                            <th class="text-right">Dùng hôm nay</th>
-                            <th>Nhập gần nhất</th>
+                            <th class="hidden text-right md:table-cell">Dùng hôm nay</th>
+                            <th class="hidden md:table-cell">Nhập gần nhất</th>
                             <th class="text-right">Thao tác</th>
                         </tr>
                     </thead>
@@ -49,38 +49,53 @@
                             <td>
                                 <div class="font-semibold">{{ food.name }}</div>
                                 <div class="text-xs opacity-60">{{ food.category_name }} · {{ formatPrice(food.price) }}</div>
+                                <div class="mt-1 text-xs opacity-60 md:hidden">
+                                    <div>Dùng hôm nay: {{ formatQuantity(food.used_today, food.unit_symbol) }}</div>
+                                    <div v-if="food.last_restock_quantity !== null">
+                                        Nhập gần nhất: +{{ formatQuantity(food.last_restock_quantity, food.unit_symbol) }}
+                                    </div>
+                                </div>
                             </td>
                             <td class="text-right">
-                                <span class="badge font-mono font-bold" :class="inventoryBadgeClass(food)">{{
+                                <span class="badge font-mono font-bold whitespace-nowrap" :class="inventoryBadgeClass(food)">{{
                                     formatQuantity(food.quantity, food.unit_symbol)
                                 }}</span>
                                 <div v-if="!food.is_inventory_tracked" class="text-xs text-warning">Chưa theo dõi</div>
                                 <div v-else class="mt-1 text-xs opacity-60">
-                                    Đỏ &lt; {{ formatQuantity(food.red_threshold, food.unit_symbol) }} · Vàng &lt;
-                                    {{ formatQuantity(food.yellow_threshold, food.unit_symbol) }}
+                                    <span class="block whitespace-nowrap sm:inline"
+                                        >Đỏ &lt; {{ formatQuantity(food.red_threshold, food.unit_symbol) }}</span
+                                    >
+                                    <span class="hidden sm:inline">·</span>
+                                    <span class="block whitespace-nowrap sm:inline"
+                                        >Vàng &lt; {{ formatQuantity(food.yellow_threshold, food.unit_symbol) }}</span
+                                    >
                                 </div>
                                 <div v-if="!hasPurchaseConfiguration(food)" class="mt-1 text-xs text-error">Thiếu đơn vị hoặc giá nhập</div>
                             </td>
-                            <td class="text-right font-mono">{{ formatQuantity(food.used_today, food.unit_symbol) }}</td>
-                            <td>
+                            <td class="hidden text-right font-mono whitespace-nowrap md:table-cell">
+                                {{ formatQuantity(food.used_today, food.unit_symbol) }}
+                            </td>
+                            <td class="hidden md:table-cell">
                                 <template v-if="food.last_restock_quantity !== null"
                                     ><div>+{{ formatQuantity(food.last_restock_quantity, food.unit_symbol) }}</div>
                                     <div class="text-xs opacity-60">{{ formatDate(food.last_restocked_at) }}</div></template
                                 ><span v-else class="opacity-50">Chưa có</span>
                             </td>
                             <td>
-                                <div class="flex justify-end gap-2">
+                                <div class="ml-auto flex w-fit flex-col gap-2 xl:flex-row">
                                     <button
-                                        class="btn btn-sm btn-primary"
+                                        class="btn whitespace-nowrap btn-sm btn-primary"
                                         :disabled="!hasPurchaseConfiguration(food)"
                                         @click="openModal(food, 'restock')"
                                     >
-                                        <PlusIcon class="size-4" />Nhập thêm
+                                        <PlusIcon class="hidden size-4 sm:block" />Nhập thêm
                                     </button>
-                                    <button class="btn btn-sm" @click="openModal(food, 'adjustment')">
-                                        <AdjustmentsHorizontalIcon class="size-4" />Điều chỉnh
+                                    <button class="btn whitespace-nowrap btn-sm" @click="openModal(food, 'adjustment')">
+                                        <AdjustmentsHorizontalIcon class="hidden size-4 sm:block" />Điều chỉnh
                                     </button>
-                                    <button class="btn btn-sm" @click="openThresholdModal(food)"><SignalIcon class="size-4" />Cài ngưỡng</button>
+                                    <button class="btn whitespace-nowrap btn-sm" @click="openThresholdModal(food)">
+                                        <SignalIcon class="hidden size-4 sm:block" />Cài ngưỡng
+                                    </button>
                                 </div>
                             </td>
                         </tr>
