@@ -49,3 +49,10 @@ it('pins a pnpm release that understands the workspace file', function () {
 
     expect($package['packageManager'])->toStartWith('pnpm@11.');
 });
+
+it('removes the FrankenPHP welcome page that would replace the Laravel entry file', function () {
+    $configuration = json_decode(railpackFile('railpack.json'), true, 512, JSON_THROW_ON_ERROR);
+
+    expect($configuration['steps']['extensions']['commands'])
+        ->toContain('...', 'rm -f /app/public/index.php');
+});

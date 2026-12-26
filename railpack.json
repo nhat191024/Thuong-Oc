@@ -8,7 +8,8 @@
         "extensions": {
             "commands": [
                 "...",
-                "install-php-extensions zip pdo_mysql gd bcmath intl pcntl exif opcache imagick redis"
+                "install-php-extensions zip pdo_mysql gd bcmath intl pcntl exif opcache imagick redis",
+                "rm -f /app/public/index.php"
             ]
         },
         "install:composer": {
