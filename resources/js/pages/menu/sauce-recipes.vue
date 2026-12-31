@@ -1,9 +1,8 @@
 <template>
     <div class="flex h-dvh w-dvw flex-col bg-base-100">
         <header class="flex flex-none items-center gap-2 bg-primary px-3 py-2 text-white">
-            <Link class="flex min-h-10 shrink-0 items-center gap-1 rounded-xl pr-2 text-sm font-semibold active:bg-white/15" :href="menuUrl">
-                <ArrowLeftIcon class="size-5" />
-                Về menu
+            <Link class="shrink-0 rounded-full active:scale-95" :href="menuUrl">
+                <img class="h-11 w-auto max-[400px]:h-10" src="/images/comeback.webp" alt="Về menu" width="609" height="180" />
             </Link>
             <h1 class="min-w-0 flex-1 truncate text-right text-base font-bold">Công thức pha mắm</h1>
         </header>
@@ -56,7 +55,6 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowLeftIcon } from '@heroicons/vue/24/outline';
 import { Link, router } from '@inertiajs/vue3';
 import { computed, onMounted, ref } from 'vue';
 

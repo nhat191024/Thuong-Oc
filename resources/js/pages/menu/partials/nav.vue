@@ -8,14 +8,8 @@
 
             <div v-if="props.tableId && props.sauceRecipes?.length" class="dropdown dropdown-end shrink-0">
                 <!-- A div, because iOS Safari does not focus a button on tap, so the dropdown would not open. -->
-                <div
-                    tabindex="0"
-                    role="button"
-                    aria-label="Công thức pha mắm"
-                    class="flex min-h-10 items-center gap-1 rounded-xl border border-white/60 px-2 py-1 text-white active:bg-white/15"
-                >
-                    <span class="text-[11px] leading-tight font-semibold whitespace-nowrap">Công thức<br />pha mắm</span>
-                    <ChevronDownIcon class="size-3.5 shrink-0" />
+                <div tabindex="0" role="button" aria-label="Công thức pha mắm" class="rounded-full active:scale-95">
+                    <img class="h-11 w-auto max-[400px]:h-10" src="/images/source.webp" alt="" width="545" height="180" />
                 </div>
                 <ul
                     tabindex="0"
@@ -80,7 +74,6 @@
 
 <script setup lang="ts">
 import { AppSettings, Auth } from '@/types';
-import { ChevronDownIcon } from '@heroicons/vue/24/outline';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import ThemeMenuGroup from '../../components/ThemeMenuGroup.vue';
